@@ -96,6 +96,28 @@ def main() -> None:
     prediction = float(model.predict(features)[0])
     print(f"이번 달 예상 총지출: INR {prediction:,.2f}")
 
+    month_days = elapsed_days + remaining_days
+    category_totals = {
+        "식비": cumulative_food,
+        "교통비": cumulative_transportation,
+        "쇼핑비": cumulative_shopping,
+    }
+    category_predictions = {
+        category: amount / elapsed_days * month_days
+        for category, amount in category_totals.items()
+    }
+    print("\n[기능 B] 소비 유형별 월말 예상 지출")
+    for category, amount in category_predictions.items():
+        print(f"{category}: INR {amount:,.2f}")
+
+    highest_amount = max(category_predictions.values())
+    highest_categories = [
+        category
+        for category, amount in category_predictions.items()
+        if amount == highest_amount
+    ]
+    print(f"가장 지출이 큰 유형: {', '.join(highest_categories)}")
+
 
 if __name__ == "__main__":
     main()
