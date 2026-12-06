@@ -57,6 +57,7 @@ def main() -> None:
     cumulative_total_expense = read_amount(
         "현재까지 총지출(위 세 항목 외 지출 포함): "
     )
+    monthly_budget = read_amount("이번 달 목표 예산: ")
 
     input_features = {
         "elapsed_days": elapsed_days,
@@ -117,6 +118,30 @@ def main() -> None:
         if amount == highest_amount
     ]
     print(f"가장 지출이 큰 유형: {', '.join(highest_categories)}")
+
+    remaining_budget = monthly_budget - cumulative_total_expense
+    daily_recommended_spend = (
+        max(remaining_budget, 0) / remaining_days if remaining_days > 0 else 0
+    )
+    print("\n[기능 C] 목표 예산 분석")
+    print(f"예산 잔액: INR {remaining_budget:,.2f}")
+    if remaining_days > 0:
+        print(f"남은 날짜 동안 하루 권장 소비액: INR {daily_recommended_spend:,.2f}")
+    else:
+        print("남은 날짜가 없어 하루 권장 소비액은 INR 0.00입니다.")
+
+    if cumulative_total_expense > monthly_budget:
+        print("예산 초과 위험: 현재까지의 지출이 이미 목표 예산을 초과했습니다.")
+    elif prediction > monthly_budget:
+        print(
+            "예산 초과 위험: 월말 예상 총지출 "
+            f"INR {prediction:,.2f}이 목표 예산 INR {monthly_budget:,.2f}을 초과합니다."
+        )
+    else:
+        print(
+            "예산 초과 위험 낮음: 월말 예상 총지출이 "
+            f"목표 예산 INR {monthly_budget:,.2f} 이내입니다."
+        )
 
 
 if __name__ == "__main__":
